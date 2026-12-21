@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aletamoney-v8.2';
+const CACHE_NAME = 'aletamoney-v8.3';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith('aletamoney-v') && key !== CACHE_NAME).map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim()) // Prende il controllo delle pagine subito
   );
