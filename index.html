@@ -179,8 +179,14 @@
             const histEl = document.getElementById('history-list');
             let tVari = 0, tViaggi = 0;
 
-            histEl.innerHTML = entries.map(e => {
+            entries.forEach(e => {
                 if (e.cat === 'viaggi') tViaggi += e.amount; else tVari += e.amount;
+            });
+
+            const history = [...entries].sort((a, b) =>
+                String(b.date || '').localeCompare(String(a.date || ''))
+            );
+            histEl.innerHTML = history.map(e => {
                 const icon = e.cat === 'viaggi' ? '✈️' : '👛';
                 return `
                 <div class="bg-white p-5 rounded-[2rem] flex justify-between items-center card-shadow border border-slate-50">
